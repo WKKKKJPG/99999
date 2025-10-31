@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丁滢的个人主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #9b59b6;
+            --accent-color: #e84393;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --text-color: #444;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .contact-info a:hover {
+            transform: translateY(-3px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            color: var(--accent-color);
+        }
+        
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .interest-item {
+            background: linear-gradient(135deg, var(--light-color), #e0e0e0);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .interest-item i {
+            color: var(--accent-color);
+        }
+        
+        .calendar-container {
+            grid-column: span 2;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-container {
+                grid-column: span 1;
+            }
+        }
+        
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-nav button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .calendar-nav button:hover {
+            background: var(--secondary-color);
+        }
+        
+        .calendar th {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .calendar td {
+            height: 80px;
+            width: 14.28%;
+            text-align: center;
+            vertical-align: top;
+            padding: 8px;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .calendar td:hover {
+            background: #f9f9f9;
+        }
+        
+        .today {
+            background: rgba(142, 68, 173, 0.1);
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .other-month {
+            color: #ccc;
+        }
+        
+        .event-marker {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            margin: 2px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: transform 0.3s, color 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>丁滢</h1>
+            <p class="subtitle">武夷学院旅游学院 · 文化产业管理专业</p>
+            <p>热爱生活，追逐梦想的本科生</p>
+            <div class="contact-info">
+                <a href="mailto:1373907229@qq.com">
+                    <i class="fas fa-envelope"></i> 1373907229@qq.com
+                </a>
+                <a href="#">
+                    <i class="fas fa-map-marker-alt"></i> 福建南平
+                </a>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-user-graduate"></i> 关于我</h2>
+                <p>我是武夷学院旅游学院文化产业管理专业的本科生，对文化产业有着浓厚的兴趣和热情。在学习专业知识的同时，我也积极参与校园活动和社会实践，不断提升自己的综合素质。</p>
+                <p>我相信文化是连接过去与未来的桥梁，希望通过自己的努力，能够在文化产业领域做出贡献。</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-heart"></i> 我的兴趣</h2>
+                <p>在课余时间，我喜欢通过以下方式放松自己、丰富生活：</p>
+                <div class="interests">
+                    <div class="interest-item">
+                        <i class="fas fa-music"></i> 听歌
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-book"></i> 看小说
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-star"></i> 追星
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-camera"></i> 摄影
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-utensils"></i> 美食
+                    </div>
+                    <div class="interest-item">
+                        <i class="fas fa-plane"></i> 旅行
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card calendar-container">
+                <div class="calendar-header">
+                    <h2><i class="far fa-calendar-alt"></i> 我的日历</h2>
+                    <div class="calendar-nav">
+                        <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <table class="calendar" id="calendar">
+                    <thead>
+                        <tr>
+                            <th>日</th>
+                            <th>一</th>
+                            <th>二</th>
+                            <th>三</th>
+                            <th>四</th>
+                            <th>五</th>
+                            <th>六</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                        <!-- 日历内容将通过JavaScript生成 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 丁滢的个人主页 | 武夷学院旅游学院</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-weixin"></i></a>
+                <a href="#"><i class="fab fa-qq"></i></a>
+                <a href="#"><i class="fab fa-weibo"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 日历功能实现
+        document.addEventListener('DOMContentLoaded', function() {
+            const calendarBody = document.getElementById('calendar-body');
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // 渲染日历
+            function renderCalendar() {
+                calendarBody.innerHTML = '';
+                
+                // 获取当月第一天和最后一天
+                const firstDay = new Date(currentYear, currentMonth, 1);
+                const lastDay = new Date(currentYear, currentMonth + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const firstDayIndex = firstDay.getDay();
+                
+                // 获取上个月的最后几天
+                const prevLastDay = new Date(currentYear, currentMonth, 0).getDate();
+                
+                // 获取下个月的前几天
+                let nextDays = 7 - ((firstDayIndex + daysInMonth) % 7);
+                if (nextDays === 7) nextDays = 0;
+                
+                // 更新日历标题
+                document.querySelector('.calendar-header h2').innerHTML = 
+                    `<i class="far fa-calendar-alt"></i> ${currentYear}年${currentMonth + 1}月`;
+                
+                let days = "";
+                
+                // 上个月的日期
+                for (let i = firstDayIndex; i > 0; i--) {
+                    days += `<td class="other-month">${prevLastDay - i + 1}</td>`;
+                }
+                
+                // 当前月的日期
+                const today = new Date();
+                for (let i = 1; i <= daysInMonth; i++) {
+                    let isToday = "";
+                    if (i === today.getDate() && 
+                        currentMonth === today.getMonth() && 
+                        currentYear === today.getFullYear()) {
+                        isToday = "today";
+                    }
+                    
+                    // 随机添加一些事件标记
+                    let eventMarker = "";
+                    if (Math.random() > 0.7) {
+                        eventMarker = '<div class="event-marker"></div>';
+                    }
+                    
+                    days += `<td class="${isToday}">${i}${eventMarker}</td>`;
+                    
+                    // 换行
+                    if ((firstDayIndex + i) % 7 === 0) {
+                        days += "</tr><tr>";
+                    }
+                }
+                
+                // 下个月的日期
+                for (let i = 1; i <= nextDays; i++) {
+                    days += `<td class="other-month">${i}</td>`;
+                }
+                
+                // 将日期添加到表格中
+                calendarBody.innerHTML = days;
+            }
+            
+            // 上个月
+            prevMonthBtn.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar();
+            });
+            
+            // 下个月
+            nextMonthBtn.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar();
+            });
+            
+            // 初始渲染
+            renderCalendar();
+        });
+    </script>
+</body>
+</html>
